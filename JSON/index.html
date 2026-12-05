@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON-tehtävät</title>
+
+    <!-- Linkitetään projektin oma tyylitiedosto -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sivuston navigaatio -->
+    <nav>
+        <a href="index.html">Etusivu</a>
+        <a href="toteutus.html">Toteutus</a>
+        <a href="poke.html">Pokemon-haku</a>
+        <a href="saa.html">Sää</a>
+    </nav>
+
+    <main>
+
+
+        <!-- Tähän tulostetaan JSON-tiedoston tiedot -->
+        <div id="vastaus">
+            Haetaan tietoja...
+        </div>
+    </main>
+
+    <script>
+
+        // Haetaan tiedot omasta JSON-tiedostosta
+        fetch('tietue.JSON')
+
+            // Muunnetaan vastaus JavaScript-olioksi
+            .then(function (response) {
+                return response.json();
+            })
+
+            // Käsitellään saatu JSON-data
+            .then(function (responseJson) {
+                kerro(responseJson);
+            })
+
+            // Näytetään virheilmoitus, jos haku epäonnistuu
+            .catch(function (error) {
+                document.getElementById("vastaus").innerHTML =
+                    "<p>Tietoa ei pystytä hakemaan.</p>";
+            });
+
+
+        // Funktio, joka näyttää JSON-tiedoston tiedot sivulla
+        function kerro(obj) {
+
+            // Haetaan otsikko, kuvaus ja kuva
+            let tiedot = "<h2>" + obj.otsikko + "</h2>"
+                + "<p>" + obj.kuvaus + "</p>"
+                + "<img src='" + obj.kuva + "' alt='Digitekniikat'>"
+                + "<hr>";
+
+            // Näytetään opintojakson tiedot
+            tiedot += "<h3>Opintojakso</h3>"
+                + "Nimi: " + obj.opintojakso.nimi + "<br>"
+                + "Tunnus: " + obj.opintojakso.tunnus + "<br>"
+                + "Opintopisteet: " + obj.opintojakso.opintopisteet + "<br>";
+
+            // Lisätään otsikko aiheille
+            tiedot += "<h3>Aiheet</h3>";
+
+            // Käydään tekniikat-taulukon alkiot läpi for-silmukalla
+            for (let i = 0; i < obj.tekniikat.length; i++) {
+
+                // Näytetään aiheen nimi ja siihen liittyvä linkki
+                tiedot += "<p><b>Aihe: "
+                    + obj.tekniikat[i].aihe + "</b><br>";
+
+                tiedot += "<a href='" + obj.tekniikat[i].linkki
+                    + "' target='_blank'>"
+                    + obj.tekniikat[i].linkki
+                    + "</a></p>";
+            }
+
+            // Tulostetaan kaikki kerätyt tiedot sivulle
+            document.getElementById("vastaus").innerHTML = tiedot;
+        }
+
+    </script>
+
+</body>
+</html>

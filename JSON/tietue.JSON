@@ -1,0 +1,31 @@
+
+{
+    "otsikko": "JSON-datan käsittelyä",
+    "kuvaus": "Tällä sivulla tutustutaan JSON-muotoiseen dataan ja sen hakemiseen JavaScriptillä.",
+    "kuva": "https://jaakkola.github.io/json/digi.JPG",
+
+    "opintojakso": {
+        "nimi": "Digitekniikat",
+        "tunnus": "DIGI",
+        "opintopisteet": 5
+    },
+
+    "tekniikat": [
+        {
+            "aihe": "Low-code",
+            "linkki": "https://en.wikipedia.org/wiki/Low-code_development_platform"
+        },
+        {
+            "aihe": "Sisällönhallintajärjestelmät",
+            "linkki": "https://fi.wikipedia.org/wiki/Sis%C3%A4ll%C3%B6nhallintaj%C3%A4rjestelm%C3%A4"
+        },
+        {
+            "aihe": "Responsiivinen käyttöliittymä ja komponentit",
+            "linkki": "https://getbootstrap.com/"
+        },
+        {
+            "aihe": "Tiedon haku julkisista palveluista REST-rajapinnan yli",
+            "linkki": "https://pokeapi.co/"
+        }
+    ]
+}

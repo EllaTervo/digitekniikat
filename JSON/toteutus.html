@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digitekniikat-toteutus</title>
+
+    <!-- Linkitetään yhteinen tyylitiedosto -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sivuston navigaatio -->
+    <nav>
+        <a href="index.html">Etusivu</a>
+        <a href="toteutus.html">Toteutus</a>
+        <a href="poke.html">Pokemon-haku</a>
+        <a href="saa.html">Sää</a>
+    </nav>
+
+    <main>
+        <h1>Digitekniikat-toteutus</h1>
+
+        <!-- Tähän tulostetaan JSON-tiedoston tiedot -->
+        <div id="vastaus">
+            Haetaan toteutuksen tietoja...
+        </div>
+    </main>
+
+    <script>
+
+        // Haetaan tiedot omasta JSON-tiedostosta
+        fetch('toteutus.JSON')
+
+            // Muunnetaan vastaus JavaScript-olioksi
+            .then(function (response) {
+                return response.json();
+            })
+
+            // Käsitellään saatu JSON-data
+            .then(function (data) {
+                kerro(data);
+            })
+
+            // Näytetään virheilmoitus, jos haku epäonnistuu
+            .catch(function (error) {
+                document.getElementById("vastaus").innerHTML =
+                    "<p>Tietoja ei pystytä hakemaan.</p>";
+            });
+
+
+        // Funktio, joka näyttää toteutuksen tiedot
+        function kerro(obj) {
+
+            // Haetaan toteutuksen perustiedot
+            let tiedot = "<h2>" + obj.nimi + "</h2>"
+                + "<p>Osallistujien lukumäärä: "
+                + obj.osallistujienMaara + "</p>"
+                + "<p>Alkamisaika: " + obj.alkamisaika + "</p>"
+                + "<p>Loppumisaika: " + obj.loppumisaika + "</p>"
+                + "<p>Kesto: " + obj.kesto + "</p>";
+
+            // Lisätään toteutuksen kuva
+            tiedot += "<p><img src='" + obj.kuva
+                + "' alt='Digitekniikat'></p>";
+
+            // Lisätään osallistujien otsikko
+            tiedot += "<h3>Osallistujat</h3>";
+
+            // Käydään osallistujien nimet läpi for-silmukalla
+            for (let i = 0; i < obj.osallistujat.length; i++) {
+
+                // Lisätään osallistujan nimi sivulle
+                tiedot += "<p>" + obj.osallistujat[i] + "</p>";
+            }
+
+            // Tulostetaan tiedot sivulle
+            document.getElementById("vastaus").innerHTML = tiedot;
+        }
+
+    </script>
+
+</body>
+</html>

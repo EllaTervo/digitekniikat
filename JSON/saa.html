@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helsingin sää</title>
+
+    <!-- Linkitetään yhteinen tyylitiedosto -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sivuston navigaatio -->
+    <nav>
+        <a href="index.html">Etusivu</a>
+        <a href="toteutus.html">Toteutus</a>
+        <a href="poke.html">Pokemon-haku</a>
+        <a href="saa.html">Sää</a>
+    </nav>
+
+    <main>
+        <h1>Helsingin sää</h1>
+
+        <!-- Tähän tulostetaan säätiedot -->
+        <div id="vastaus">
+            Haetaan säätietoja...
+        </div>
+
+        <!-- Tähän tulostetaan sivun latausaika -->
+        <p id="aika"></p>
+    </main>
+
+    <script>
+
+        // OpenWeather API-osoite
+        const url = "https://api.openweathermap.org/data/2.5/weather?id=658225&appid=8a3008c4b60a497ef6d09493011c945f&lang=fi&units=metric";
+
+        // Haetaan Helsingin säätiedot
+        fetch(url)
+
+            // Tarkistetaan vastauksen onnistuminen
+           .then(function (response) {
+
+    if (!response.ok) {
+        throw new Error(
+            "Virhe " + response.status + ": " + response.statusText
+        );
+    }
+
+    return response.json();
+            })
+
+            // Käsitellään saatu JSON-data
+            .then(function (data) {
+
+                // Kutsutaan funktiota, joka näyttää säätiedot
+                kerro(data);
+            })
+
+            // Käsitellään mahdolliset virheet
+            .catch(function (error) {
+
+    console.log("Virhe säätietojen haussa:", error);
+
+    document.getElementById("vastaus").innerHTML =
+        "<p>Säätietojen hakeminen epäonnistui: "
+        + error.message + "</p>";
+            });
+
+
+        // Funktio näyttää Helsingin säätiedot
+        function kerro(data) {
+
+            // Haetaan sää, lämpötila ja tuulen nopeus
+            let saa = data.weather[0].description;
+            let lampotila = data.main.temp;
+            let tuuli = data.wind.speed;
+
+            // Haetaan sääkuvan tunnus
+            let kuvakoodi = data.weather[0].icon;
+
+            // Muodostetaan sääkuvan osoite
+            let kuva = "https://openweathermap.org/img/wn/"
+                + kuvakoodi + "@2x.png";
+
+            // Tulostetaan säätiedot sivulle
+            document.getElementById("vastaus").innerHTML =
+                "<h2>Helsinki</h2>"
+                + "<p>Sää: " + saa + "</p>"
+                + "<p>Lämpötila: " + lampotila + " °C</p>"
+                + "<p>Tuuli: " + tuuli + " m/s</p>"
+                + "<img src='" + kuva + "' alt='Sääkuva'>";
+        }
+
+
+        // Haetaan nykyinen päivämäärä ja kellonaika
+        let nyt = new Date();
+
+        // Muotoillaan päivämäärä ja aika suomalaiseen muotoon
+        let latausaika = nyt.toLocaleString("fi-FI");
+
+        // Näytetään sivun latausaika
+        document.getElementById("aika").innerHTML =
+            "Sivu ladattu: " + latausaika;
+
+    </script>
+
+</body>
+</html>

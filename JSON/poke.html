@@ -1,0 +1,163 @@
+x
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon-haku</title>
+
+    <!-- Linkitetään yhteinen tyylitiedosto -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <!-- Sivuston navigaatio -->
+    <nav>
+        <a href="index.html">Etusivu</a>
+        <a href="toteutus.html">Toteutus</a>
+        <a href="poke.html">Pokemon-haku</a>
+        <a href="saa.html">Sää</a>
+    </nav>
+
+    <main>
+        <h1>Pokemon-haku</h1>
+
+        <p>Kirjoita hakukenttään Pokemonin nimi.</p>
+
+        <!-- Hakukenttä ja hakupainike -->
+        <input type="text" id="pokemon" placeholder="Esim. pikachu">
+
+        <button onclick="poke()">Hae Pokemon</button>
+
+        <!-- Tähän tulostetaan Pokemonin nimi ja kuva -->
+        <div id="vastaus"></div>
+
+        <!-- Tähän tulee Käännä-painike -->
+        <div id="kaanto"></div>
+
+        <!-- Tähän tulostetaan Pokemonin lisäominaisuudet -->
+        <div id="ominaisuudet"></div>
+
+    </main>
+
+    <script>
+
+        // Tallennetaan haetun Pokemonin tiedot
+        let nykyinenPokemon;
+
+        // Funktio hakee Pokemonin tiedot PokeAPI-palvelusta
+        function poke() {
+
+            // Luetaan hakukentän arvo ja muutetaan pieniksi kirjaimiksi
+            let nimi = document.getElementById("pokemon").value.toLowerCase().trim();
+
+            // Tyhjennetään hakukenttä haun jälkeen
+            document.getElementById("pokemon").value = "";
+
+            // Tarkistetaan, ettei hakukenttä ole tyhjä
+            if (nimi === "") {
+                document.getElementById("vastaus").innerHTML =
+                    "<p>Kirjoita Pokemonin nimi!</p>";
+
+                document.getElementById("kaanto").innerHTML = "";
+                document.getElementById("ominaisuudet").innerHTML = "";
+                return;
+            }
+
+            // Tyhjennetään aikaisemmat tiedot
+            document.getElementById("vastaus").innerHTML = "Haetaan...";
+            document.getElementById("kaanto").innerHTML = "";
+            document.getElementById("ominaisuudet").innerHTML = "";
+
+            // Haetaan Pokemonin tiedot API-rajapinnasta
+            fetch("https://pokeapi.co/api/v2/pokemon/" + nimi)
+
+                // Muunnetaan vastaus JSON-muotoon
+                .then(function (response) {
+
+                    // Tarkistetaan löytyikö Pokemon
+                    if (!response.ok) {
+                        throw new Error("Pokemonia ei löytynyt.");
+                    }
+
+                    return response.json();
+                })
+
+                // Käsitellään saatu JSON-data
+                .then(function (data) {
+
+                    // Tallennetaan Pokemonin tiedot
+                    nykyinenPokemon = data;
+
+                    // Kutsutaan kuvan näyttävää funktiota
+                    pokekuva(data);
+                })
+
+                // Näytetään virheilmoitus ongelmatilanteessa
+                .catch(function (error) {
+
+                    document.getElementById("vastaus").innerHTML =
+                        "<p>Pokemonia ei löytynyt. Tarkista nimi!</p>";
+
+                    document.getElementById("kaanto").innerHTML = "";
+                    document.getElementById("ominaisuudet").innerHTML = "";
+                });
+        }
+
+
+        // Funktio näyttää Pokemonin nimen ja etukuvan
+        function pokekuva(data) {
+
+            // Haetaan Pokemonin etukuva
+            let kuva = data.sprites.front_default;
+
+            // Tulostetaan Pokemonin nimi ja kuva
+            document.getElementById("vastaus").innerHTML =
+                "<h2>" + data.name + "</h2>"
+                + "<img src='" + kuva + "' alt='" + data.name + "'>";
+
+            // Lisätään Käännä-painike vasta onnistuneen haun jälkeen
+            document.getElementById("kaanto").innerHTML =
+                "<button onclick='kaanna()'>Käännä</button>";
+        }
+
+
+        // Funktio kääntää Pokemonin ja näyttää lisäominaisuudet
+        function kaanna() {
+
+            // Haetaan Pokemonin takakuva
+            let kuva = nykyinenPokemon.sprites.back_default;
+
+            // Vaihdetaan Pokemonin kuva takakuvaksi
+            if (kuva !== null) {
+
+                document.getElementById("vastaus").innerHTML =
+                    "<h2>" + nykyinenPokemon.name + "</h2>"
+                    + "<img src='" + kuva + "' alt='" + nykyinenPokemon.name + "'>";
+
+            } else {
+
+                document.getElementById("vastaus").innerHTML +=
+                    "<p>Takakuvaa ei ole saatavilla.</p>";
+            }
+
+            // Haetaan Pokemonin tyyppi
+            let tyyppi = nykyinenPokemon.types[0].type.name;
+
+            // Haetaan Pokemonin paino ja korkeus
+            let paino = nykyinenPokemon.weight;
+            let korkeus = nykyinenPokemon.height;
+
+            // Näytetään kolme lisäominaisuutta
+            document.getElementById("ominaisuudet").innerHTML =
+                "<h3>Pokemonin ominaisuudet</h3>"
+                + "<p>Tyyppi: " + tyyppi + "</p>"
+                + "<p>Paino: " + paino + "</p>"
+                + "<p>Korkeus: " + korkeus + "</p>";
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+
+{
+    "nimi": "Digitekniikat",
+    "osallistujienMaara": 5,
+    "osallistujat": [
+        "Ella Virtanen",
+        "Matti Korhonen",
+        "Sofia Laine",
+        "Emilia Nieminen",
+        "Oskari Salmi"
+    ],
+    "alkamisaika": "13.1.2025",
+    "loppumisaika": "14.3.2025",
+    "kesto": "8 viikkoa",
+    "kuva": "https://jaakkola.github.io/json/digi.JPG"
+}
